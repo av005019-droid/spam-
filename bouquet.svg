@@ -1,0 +1,109 @@
+<svg class="bouquet-vector" viewBox="0 0 500 550" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Rose Gradients -->
+    <linearGradient id="rose-grad-main" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF758F" />
+      <stop offset="50%" stop-color="#FF4D6D" />
+      <stop offset="100%" stop-color="#C77DFF" />
+    </linearGradient>
+    <linearGradient id="rose-grad-deep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8FA3" />
+      <stop offset="70%" stop-color="#FF4D6D" />
+      <stop offset="100%" stop-color="#800020" />
+    </linearGradient>
+    <linearGradient id="gold-foliage-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E5AB" />
+      <stop offset="100%" stop-color="#D4AF37" />
+    </linearGradient>
+    <linearGradient id="stem-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4E8752" />
+      <stop offset="100%" stop-color="#2D5A27" />
+    </linearGradient>
+    <linearGradient id="gold-ribbon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF37" />
+      <stop offset="50%" stop-color="#FFF3BF" />
+      <stop offset="100%" stop-color="#D4AF37" />
+    </linearGradient>
+    <radialGradient id="bouquet-ambient-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(255, 183, 197, 0.35)" />
+      <stop offset="100%" stop-color="rgba(255, 183, 197, 0)" />
+    </radialGradient>
+  </defs>
+
+  <!-- Ambient Glow -->
+  <circle cx="250" cy="230" r="180" fill="url(#bouquet-ambient-glow)" />
+
+  <!-- Bouquet Stems -->
+  <g class="bouquet-stems-group">
+    <path class="bloom-stem bloom-stem-1" d="M250 480 Q230 350 200 240" stroke="url(#stem-gradient)" stroke-width="6" fill="none" stroke-linecap="round" />
+    <path class="bloom-stem bloom-stem-2" d="M250 480 Q250 360 250 200" stroke="url(#stem-gradient)" stroke-width="7" fill="none" stroke-linecap="round" />
+    <path class="bloom-stem bloom-stem-3" d="M250 480 Q270 350 300 240" stroke="url(#stem-gradient)" stroke-width="6" fill="none" stroke-linecap="round" />
+    <path class="bloom-stem bloom-stem-4" d="M250 480 Q210 380 150 280" stroke="url(#stem-gradient)" stroke-width="5" fill="none" stroke-linecap="round" />
+    <path class="bloom-stem bloom-stem-5" d="M250 480 Q290 380 350 280" stroke="url(#stem-gradient)" stroke-width="5" fill="none" stroke-linecap="round" />
+  </g>
+
+  <!-- Foliage / Leaves -->
+  <g class="bouquet-leaves-group">
+    <!-- Gold Accent Leaves -->
+    <path class="bloom-leaf bloom-leaf-gold-1" d="M200 320 Q140 310 130 260 Q180 270 200 320Z" fill="url(#gold-foliage-grad)" opacity="0.9" />
+    <path class="bloom-leaf bloom-leaf-gold-2" d="M300 320 Q360 310 370 260 Q320 270 300 320Z" fill="url(#gold-foliage-grad)" opacity="0.9" />
+    <!-- Green Leaves -->
+    <path class="bloom-leaf bloom-leaf-green-1" d="M220 370 Q160 360 170 320 Q210 330 220 370Z" fill="#3D703E" />
+    <path class="bloom-leaf bloom-leaf-green-2" d="M280 370 Q340 360 330 320 Q290 330 280 370Z" fill="#3D703E" />
+    <path class="bloom-leaf bloom-leaf-green-3" d="M240 260 Q190 220 210 180 Q240 220 240 260Z" fill="#4A824C" />
+  </g>
+
+  <!-- Flowers Group -->
+  <g class="bouquet-flowers-group">
+    <!-- Center Rose -->
+    <g class="bloom-flower bloom-flower-center" transform="translate(250, 190)">
+      <circle class="petal-layer" cx="0" cy="0" r="45" fill="url(#rose-grad-deep)" />
+      <path class="petal-layer" d="M-30,-15 C-45,15 -15,45 15,35 C45,25 35,-25 0,-35 Z" fill="#FF5C77" />
+      <path class="petal-layer" d="M-25,10 C-35,-20 10,-35 25,-10 C35,15 -10,35 -25,10 Z" fill="#FF758F" />
+      <path class="petal-layer" d="M-15,-10 C-20,-20 15,-20 15,-5 C20,15 -15,20 -15,-10 Z" fill="#FFB7C5" />
+      <circle class="petal-layer" cx="0" cy="0" r="10" fill="#FFF3BF" />
+    </g>
+
+    <!-- Left Rose -->
+    <g class="bloom-flower bloom-flower-left" transform="translate(180, 220)">
+      <circle class="petal-layer" cx="0" cy="0" r="38" fill="url(#rose-grad-main)" />
+      <path class="petal-layer" d="M-25,-10 C-35,10 -10,35 10,25 C35,15 25,-20 0,-25 Z" fill="#FF5C77" />
+      <path class="petal-layer" d="M-18,8 C-25,-15 8,-25 18,-8 C25,10 -8,25 -18,8 Z" fill="#FF8FA3" />
+      <circle class="petal-layer" cx="0" cy="0" r="8" fill="#FFF8F0" />
+    </g>
+
+    <!-- Right Rose -->
+    <g class="bloom-flower bloom-flower-right" transform="translate(320, 220)">
+      <circle class="petal-layer" cx="0" cy="0" r="38" fill="url(#rose-grad-main)" />
+      <path class="petal-layer" d="M-25,-10 C-35,10 -10,35 10,25 C35,15 25,-20 0,-25 Z" fill="#FF5C77" />
+      <path class="petal-layer" d="M-18,8 C-25,-15 8,-25 18,-8 C25,10 -8,25 -18,8 Z" fill="#FF8FA3" />
+      <circle class="petal-layer" cx="0" cy="0" r="8" fill="#FFF8F0" />
+    </g>
+
+    <!-- Outer Tulip Left -->
+    <g class="bloom-flower bloom-flower-tulip-left" transform="translate(130, 270)">
+      <path class="petal-layer" d="M0,25 C-30,0 -20,-30 0,-40 C20,-30 30,0 0,25Z" fill="url(#rose-grad-deep)" />
+      <path class="petal-layer" d="M-5,20 C-20,5 -15,-20 0,-30 C10,-20 15,5 -5,20Z" fill="#FF8FA3" />
+    </g>
+
+    <!-- Outer Tulip Right -->
+    <g class="bloom-flower bloom-flower-tulip-right" transform="translate(370, 270)">
+      <path class="petal-layer" d="M0,25 C-30,0 -20,-30 0,-40 C20,-30 30,0 0,25Z" fill="url(#rose-grad-deep)" />
+      <path class="petal-layer" d="M-5,20 C-20,5 -15,-20 0,-30 C10,-20 15,5 -5,20Z" fill="#FF8FA3" />
+    </g>
+
+    <!-- Small Accent Dots -->
+    <circle class="bloom-dot" cx="210" cy="150" r="6" fill="#F3E5AB" />
+    <circle class="bloom-dot" cx="290" cy="150" r="6" fill="#F3E5AB" />
+    <circle class="bloom-dot" cx="250" cy="130" r="7" fill="#FFD166" />
+  </g>
+
+  <!-- Golden Ribbon -->
+  <g class="bouquet-ribbon-group">
+    <path class="ribbon-tail" d="M240 430 Q200 480 180 520" stroke="url(#gold-ribbon-grad)" stroke-width="8" fill="none" stroke-linecap="round" />
+    <path class="ribbon-tail" d="M260 430 Q300 480 320 520" stroke="url(#gold-ribbon-grad)" stroke-width="8" fill="none" stroke-linecap="round" />
+    <path class="ribbon-loop" d="M250 425 Q200 400 210 435 Q235 440 250 425Z" fill="url(#gold-ribbon-grad)" />
+    <path class="ribbon-loop" d="M250 425 Q300 400 290 435 Q265 440 250 425Z" fill="url(#gold-ribbon-grad)" />
+    <circle class="ribbon-knot" cx="250" cy="425" r="9" fill="#D4AF37" />
+  </g>
+</svg>

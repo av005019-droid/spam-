@@ -1,0 +1,539 @@
+/* ==========================================================================
+   HAPPY GIRLFRIEND'S DAY - COMPILED STYLESHEET WITH TYPEWRITER ANIMATION
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #12051E;
+  color: #FFF8F0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+#shader-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Floating Blossoms & Floating Ambient Elements */
+.blossom-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-petal {
+  position: absolute;
+  user-select: none;
+  pointer-events: none;
+  animation: floatPetal linear infinite;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 6px rgba(255, 182, 193, 0.6));
+}
+
+@keyframes floatPetal {
+  0% {
+    transform: translateY(-10vh) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.glowing-star {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF 0%, rgba(255,192,203,0.8) 50%, transparent 100%);
+  box-shadow: 0 0 12px #FFB6C1, 0 0 24px #FF69B4;
+  animation: starTwinkle ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes starTwinkle {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 1;
+  }
+}
+
+
+/* Lock Screen Overlay */
+.lock-screen-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at center, #471459 0%, #2A0E38 60%, #12051E 100%);
+  transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s ease;
+}
+
+.lock-screen-overlay.unlocked {
+  opacity: 0;
+  transform: scale(1.05);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.glass-lock-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 183, 197, 0.25);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 30px rgba(212, 175, 55, 0.15);
+  border-radius: 24px;
+  padding: 36px 24px;
+  text-align: center;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.heart-badge {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 117, 143, 0.15);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 183, 197, 0.3);
+  animation: heartPulse 2.4s infinite ease-in-out;
+}
+
+.heart-badge svg {
+  width: 38px;
+  height: 38px;
+  filter: drop-shadow(0 0 8px rgba(255, 77, 109, 0.6));
+}
+
+.lock-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  color: #FFF8F0;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.lock-subtitle {
+  font-size: 0.95rem;
+  color: #E2C9DF;
+  margin-bottom: 24px;
+  font-weight: 300;
+}
+
+.input-wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.lock-input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(18, 5, 30, 0.75);
+  border: 1px solid rgba(255, 183, 197, 0.3);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: #FFF8F0;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+
+.lock-input:focus {
+  border-color: #D4AF37;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+}
+
+.btn-unlock {
+  background: linear-gradient(135deg, #FF758F, #FF4D6D);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 20px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  shrink: 0;
+  gap: 6px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+}
+
+@media (max-width: 420px) {
+  .glass-lock-card {
+    padding: 28px 18px;
+  }
+  .input-wrapper {
+    flex-direction: column;
+  }
+  .btn-unlock {
+    width: 100%;
+    padding: 14px;
+  }
+}
+
+
+.btn-unlock:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 77, 109, 0.6);
+}
+
+.error-text {
+  color: #FF8FA3;
+  font-size: 0.9rem;
+  min-height: 24px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.shake {
+  animation: cardShake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes cardShake {
+  10%, 90% { transform: translate3d(-2px, 0, 0); }
+  20%, 80% { transform: translate3d(4px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-8px, 0, 0); }
+  40%, 60% { transform: translate3d(8px, 0, 0); }
+}
+
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 117, 143, 0.4); }
+  50% { transform: scale(1.08); box-shadow: 0 0 0 14px rgba(255, 117, 143, 0); }
+}
+
+/* Main Wrapper & Navigation */
+.main-wrapper {
+  position: relative;
+  z-index: 10;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+}
+
+.main-wrapper.hidden {
+  display: none;
+}
+
+.step-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.step-indicator {
+  display: flex;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 183, 197, 0.2);
+}
+
+.step-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.step-dot.active {
+  background: #FF758F;
+  transform: scale(1.3);
+  box-shadow: 0 0 10px #FF758F;
+}
+
+/* Multi-Slide Cards Container */
+.slides-container {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide-card {
+  display: none;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.slide-card.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.slide-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.slide-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  color: #FFF8F0;
+  margin-bottom: 6px;
+}
+
+.slide-subtitle {
+  color: #E2C9DF;
+  font-size: 1rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 35px;
+  justify-content: center;
+  width: 100%;
+}
+
+.btn-nav {
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+  border: none;
+}
+
+.btn-nav.btn-next {
+  background: linear-gradient(135deg, #FF758F, #FF4D6D);
+  color: white;
+  box-shadow: 0 4px 18px rgba(255, 77, 109, 0.4);
+}
+
+.btn-nav.btn-next:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(255, 77, 109, 0.6);
+}
+
+.btn-nav.btn-prev {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFF8F0;
+  border: 1px solid rgba(255, 183, 197, 0.3);
+}
+
+.btn-nav.btn-prev:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+/* Slide 1: Hero */
+.hero-header {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #F3E5AB;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.hero-headline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.8rem, 8vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  background: linear-gradient(135deg, #FFFFFF 20%, #FFB7C5 60%, #F3E5AB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+}
+
+.hero-subtext {
+  font-size: clamp(1.05rem, 3vw, 1.25rem);
+  color: #E2C9DF;
+  max-width: 600px;
+  margin: 0 auto 35px;
+}
+
+/* Slide 2: Polaroid */
+.polaroid-frame {
+  background: #FFFDF9;
+  padding: 16px 16px 24px 16px;
+  border-radius: 4px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.2);
+  transform: rotate(-2deg);
+  transition: all 0.5s ease;
+  max-width: 360px;
+  width: 100%;
+}
+
+.polaroid-frame:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.polaroid-img-wrapper {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.polaroid-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-caption {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  color: #331A38;
+  font-size: 1.2rem;
+  text-align: center;
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+/* Slide 3: SVG Bouquet */
+.bouquet-box {
+  width: 100%;
+  max-width: 440px;
+}
+
+.bouquet-box svg, .bouquet-box object {
+  width: 100%;
+  height: auto;
+}
+
+/* Slide 4: Love Letter Typewriter Effect */
+.letter-card {
+  background: #FFFDF9;
+  color: #2D1433;
+  width: 100%;
+  max-width: 660px;
+  border-radius: 16px;
+  padding: 40px 35px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.letter-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.2rem;
+  color: #3D124E;
+  margin-bottom: 6px;
+}
+
+.letter-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(to right, #D4AF37, #FF758F);
+  margin-bottom: 25px;
+}
+
+.letter-body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.2rem, 3.5vw, 1.35rem);
+  line-height: 1.8;
+  color: #240C2E;
+}
+
+.typewriter-para {
+  margin-bottom: 1.3em;
+  white-space: pre-line;
+  position: relative;
+}
+
+.typewriter-para:last-child::after {
+  content: '|';
+  color: #FF4D6D;
+  animation: blinkCursor 0.8s infinite;
+  font-weight: bold;
+}
+
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.site-footer {
+  text-align: center;
+  padding: 30px 0 10px;
+  color: #E2C9DF;
+  font-size: 0.9rem;
+  margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+  .glass-lock-card { padding: 30px 20px; }
+  .polaroid-frame { max-width: 300px; }
+  .letter-card { padding: 30px 20px; }
+}
